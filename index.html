@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e6b43">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Botines">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Stock de botines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="top hide" id="top">
+  <div class="brand"><span class="stud"></span>Stock de botines</div>
+  <div class="who"><span id="quien"></span><button class="ghost" id="salir">Salir</button></div>
+</header>
+
+<main>
+  <section id="login" class="login hide">
+    <div class="login-card">
+      <div class="brand big"><span class="stud"></span>Stock de botines</div>
+      <p class="sub">Entrá con tu cuenta para ver el stock y las ventas.</p>
+      <label for="em">Email</label><input id="em" type="email" autocomplete="username">
+      <label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password">
+      <button class="p wide" id="entrar">Entrar</button>
+    </div>
+  </section>
+
+  <section id="app" class="hide">
+    <div id="t-stock">
+      <div class="stats">
+        <div><span id="s-pares">0</span><small>pares en stock</small></div>
+        <div><span id="s-valor">$0</span><small>valor a precio de venta</small></div>
+      </div>
+      <input id="buscar" class="search" placeholder="Buscar por marca, modelo, talle o color">
+      <details class="card" id="nuevo">
+        <summary>Agregar botín</summary>
+        <div class="grid">
+          <div><label for="n-marca">Marca</label><input id="n-marca"></div>
+          <div><label for="n-modelo">Modelo</label><input id="n-modelo"></div>
+          <div><label for="n-suela">Suela</label><select id="n-suela"><option>FG</option><option>AG</option><option>Turf</option><option>Futsal</option></select></div>
+          <div><label for="n-talle">Talle</label><input id="n-talle"></div>
+          <div><label for="n-color">Color</label><input id="n-color"></div>
+          <div><label for="n-stock">Cantidad</label><input id="n-stock" type="number" min="0" value="1"></div>
+          <div><label for="n-costo">Costo</label><input id="n-costo" type="number" min="0"></div>
+          <div><label for="n-precio">Precio de venta</label><input id="n-precio" type="number" min="0"></div>
+        </div>
+        <button class="p wide" id="guardar">Guardar botín</button>
+      </details>
+      <div id="lista"></div>
+    </div>
+
+    <div id="t-vender" class="hide card">
+      <h2>Nueva venta</h2>
+      <label for="v-botin">Botín</label><select id="v-botin"></select>
+      <div class="grid">
+        <div><label for="v-cant">Cantidad</label><input id="v-cant" type="number" min="1" value="1"></div>
+        <div><label for="v-precio">Precio unitario</label><input id="v-precio" type="number" min="0"></div>
+      </div>
+      <label for="v-pago">Forma de pago</label>
+      <select id="v-pago"><option>efectivo</option><option>transferencia</option><option>tarjeta</option></select>
+      <div class="total" id="v-tot"></div>
+      <button class="p wide" id="vender">Registrar venta</button>
+    </div>
+
+    <div id="t-ventas" class="hide">
+      <div class="stats">
+        <div><span id="h-total">$0</span><small>vendido</small></div>
+        <div><span id="h-gan">$0</span><small>ganancia</small></div>
+      </div>
+      <div id="hist"></div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs hide" id="tabs">
+  <button data-t="stock" class="on">Stock</button>
+  <button data-t="vender">Vender</button>
+  <button data-t="ventas">Ventas</button>
+</nav>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <h3 id="dlg-t"></h3>
+    <p id="dlg-p"></p>
+    <div class="dlg-btns">
+      <button value="cancel" class="ghost">Cancelar</button>
+      <button value="ok" class="p" id="dlg-ok">Confirmar</button>
+    </div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>
