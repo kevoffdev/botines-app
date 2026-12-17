@@ -105,3 +105,46 @@ button,.tabs,.top{-webkit-user-select:none;user-select:none;touch-action:manipul
 .del{width:46px}
 .tabs button{min-height:50px}
 @media(max-width:380px){.grid{grid-template-columns:1fr}.qty span{min-width:28px}}
+
+/* Carga rápida y listado agrupado por modelo */
+textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px;resize:vertical}
+textarea:focus{outline:none;border-color:var(--acc)}
+.ayuda{color:var(--mut);font-size:14px;margin:6px 0 0}
+.grupo{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:10px 0;overflow:hidden}
+.grupo::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c,var(--acc))}
+.grupo[data-suela="AG"]{--c:var(--ag)}.grupo[data-suela="Turf"]{--c:var(--turf)}.grupo[data-suela="Futsal"]{--c:var(--futsal)}
+.grupo>summary{display:flex;align-items:center;gap:10px;padding:14px 14px 14px 22px}
+.grupo>summary::before{display:none}
+.grupo>summary::after{content:"▾";color:var(--mut)}
+.grupo[open]>summary::after{content:"▴"}
+.gi{flex:1}
+.gn{display:block;font:700 21px/1.15 var(--head)}
+.grupo small{display:block;color:var(--mut);font:400 14px "Barlow",sans-serif}
+.gt{font:700 30px/1 var(--head);text-align:center}
+.fila{display:flex;gap:10px;padding:8px 12px 8px 22px;border-top:1px solid var(--line)}
+.fila .talle{align-self:flex-start;margin-top:8px;min-width:46px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg)}
+.chip button{border:none;background:transparent;width:38px;min-height:40px;padding:0;font-size:19px;border-radius:0}
+.chip span{font-weight:600;text-transform:capitalize;padding-left:2px}
+.chip b{font:700 19px var(--head);margin:0 2px 0 5px}
+.chip.low b{color:var(--warn)}
+.chip.cero{opacity:.45}
+.pie{padding:8px 14px 12px 22px;border-top:1px solid var(--line)}
+.pie .borrar{color:var(--bad);min-height:38px;font-size:14px}
+
+/* Talles visibles en cada modelo */
+.tps{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tp{display:inline-flex;align-items:baseline;gap:5px;background:var(--bg);border-radius:999px;padding:2px 10px;font:500 13px "Barlow",sans-serif;color:var(--mut)}
+.tp b{font:700 16px var(--head);color:var(--ink)}
+.tp.cero{opacity:.45}
+
+/* Edición */
+.chip .cn{width:auto;padding:0 4px;font-weight:600;text-transform:capitalize;text-decoration:underline dotted var(--mut);text-underline-offset:4px}
+.pie{display:flex;flex-wrap:wrap;gap:8px}
+.pie button{min-height:40px;font-size:14px}
+#frm{max-height:90vh;overflow:auto}
+#frm label:first-child{margin-top:0}
+#frm .dlg-btns{margin-top:18px}
+.dlg-btns button[value=cancel]{order:-1}
+#frm-del{width:100%;margin-top:10px;color:var(--bad)}

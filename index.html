@@ -43,18 +43,18 @@
       </div>
       <input id="buscar" class="search" placeholder="Buscar por marca, modelo, talle o color">
       <details class="card" id="nuevo">
-        <summary>Agregar botín</summary>
+        <summary>Cargar botines</summary>
         <div class="grid">
           <div><label for="n-marca">Marca</label><input id="n-marca"></div>
           <div><label for="n-modelo">Modelo</label><input id="n-modelo"></div>
-          <div><label for="n-suela">Suela</label><select id="n-suela"><option>FG</option><option>AG</option><option>Turf</option><option>Futsal</option></select></div>
-          <div><label for="n-talle">Talle</label><input id="n-talle"></div>
-          <div><label for="n-color">Color</label><input id="n-color"></div>
-          <div><label for="n-stock">Cantidad</label><input id="n-stock" type="number" min="0" value="1"></div>
-          <div><label for="n-costo">Costo</label><input id="n-costo" type="number" min="0"></div>
+          <div><label for="n-suela">Suela</label><select id="n-suela"><option value="">Sin definir</option><option>FG</option><option>AG</option><option>Turf</option><option>Futsal</option></select></div>
+          <div><label for="n-costo">Costo (cada par)</label><input id="n-costo" type="number" min="0"></div>
           <div><label for="n-precio">Precio de venta</label><input id="n-precio" type="number" min="0"></div>
         </div>
-        <button class="p wide" id="guardar">Guardar botín</button>
+        <label for="n-texto">Talles y colores</label>
+        <textarea id="n-texto" rows="7" placeholder="39 rojo-rosa-negro-rosa&#10;40 azul-negro-azul&#10;41 negro x3-dorado"></textarea>
+        <p class="ayuda">Una línea por talle. Cada color repetido suma un par, o escribí "negro x3".</p>
+        <button class="p wide" id="guardar">Revisar y cargar</button>
       </details>
       <div id="lista"></div>
     </div>
@@ -96,6 +96,17 @@
       <button value="cancel" class="ghost">Cancelar</button>
       <button value="ok" class="p" id="dlg-ok">Confirmar</button>
     </div>
+  </form>
+</dialog>
+<dialog id="frm">
+  <form method="dialog">
+    <h3 id="frm-t"></h3>
+    <div id="frm-c"></div>
+    <div class="dlg-btns">
+      <button value="ok" class="p">Guardar</button>
+      <button value="cancel" class="ghost">Cancelar</button>
+    </div>
+    <button value="del" class="ghost eliminar hide" id="frm-del">Eliminar este color</button>
   </form>
 </dialog>
 <div id="toast" role="status"></div>

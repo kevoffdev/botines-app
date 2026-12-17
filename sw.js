@@ -1,6 +1,6 @@
 // Service worker: guarda la app para que abra rápido. Los datos siempre vienen de internet.
 // Si cambiás archivos de la app, subí el número de VERSION para que se actualice en los celulares.
-const VERSION = "botines-v1";
+const VERSION = "botines-v4";
 const ARCHIVOS = [
   "./", "./index.html", "./css/styles.css",
   "./js/config.js", "./js/ui.js", "./js/app.js", "./js/pwa.js",

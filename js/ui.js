@@ -16,6 +16,7 @@ function aviso(texto, error = false) {
 function confirmar(titulo, texto, boton = "Confirmar", peligro = false) {
   return new Promise(resolver => {
     const d = $("dlg");
+    d.returnValue = ""; // si se cierra con Esc no debe quedar el "ok" anterior
     $("dlg-t").textContent = titulo;
     $("dlg-p").textContent = texto;
     const ok = $("dlg-ok");
@@ -31,4 +32,24 @@ async function run(promesa) {
   const { data, error } = await promesa;
   if (error) { aviso(error.message, true); return null; }
   return data ?? true;
+}
+
+// Ventana con campos para editar. Devuelve null si se cancela,
+// { eliminar: true } si se toca Eliminar, o { eliminar: false, datos: {...} } al guardar
+function formulario(titulo, campos, conEliminar = false) {
+  return new Promise(resolver => {
+    const d = $("frm");
+    d.returnValue = "";
+    $("frm-t").textContent = titulo;
+    $("frm-c").innerHTML = campos.map(c => `<label for="f-${c.k}">${esc(c.l)}</label>` + (c.op
+      ? `<select id="f-${c.k}">${c.op.map(o => `<option ${o === c.v ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`
+      : `<input id="f-${c.k}" type="${c.tipo || "text"}" ${c.tipo === "number" ? 'min="0"' : ""} value="${esc(c.v)}">`)).join("");
+    $("frm-del").classList.toggle("hide", !conEliminar);
+    d.addEventListener("close", () => {
+      if (d.returnValue === "ok") resolver({ eliminar: false, datos: Object.fromEntries(campos.map(c => [c.k, $("f-" + c.k).value.trim()])) });
+      else if (d.returnValue === "del") resolver({ eliminar: true });
+      else resolver(null);
+    }, { once: true });
+    d.showModal();
+  });
 }
